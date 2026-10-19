@@ -718,3 +718,52 @@ body {
 .fwpDashboardReviewLink { margin-top:12px;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:8px;background:#4459db;color:#fff;text-decoration:none;font-weight:700;font-size:12px; }
 .fwpDashboardReviewLink:hover { background:#3448cc; }
 .fwpFlaggedCard { cursor:pointer; }
+/* ============================================================================
+   FAIRWORK PULSE — ADMIN DASHBOARD TYPOGRAPHY REFRESH
+   Matches the Admin Companies page; preserves dashboard layout and actions.
+   ============================================================================ */
+.fwpAdmin-shell {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: -0.008em;
+}
+.fwpAdmin-shell button,
+.fwpAdmin-shell input,
+.fwpAdmin-shell select,
+.fwpAdmin-shell textarea { font-family: inherit; font-size: 15px; }
+.fwpAdmin-brand strong { font-size: 18px; font-weight: 750; letter-spacing: -0.025em; }
+.fwpAdmin-brand small { font-size: 13px; }
+.fwpAdmin-userProfile strong { font-size: 15px; }
+.fwpAdmin-userProfile small { font-size: 13px; }
+.fwpAdmin-navItem { font-size: 15px; font-weight: 600; line-height: 1.5; padding: 12px 14px; }
+.fwpAdmin-titleRow h1 { font-size: clamp(27px, 2.3vw, 34px); font-weight: 750; line-height: 1.2; letter-spacing: -0.035em; }
+.fwpAdmin-titleRow p { font-size: 16px; line-height: 1.6; }
+.fwpAdmin-statCard strong { font-size: 28px; line-height: 1.2; letter-spacing: -0.025em; }
+.fwpStatTitle { font-size: 15px; line-height: 1.4; }
+.fwpAdmin-statCard small { font-size: 13px; line-height: 1.5; }
+.fwpSectionHeader h3, .fwpModHeader h3 { font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+.fwpSectionHeader small { font-size: 14px; }
+.fwpSearchInput { min-height: 44px; height: auto; }
+.fwpSearchInput input { font-size: 15px; }
+.fwpAdminSelect { min-height: 44px; height: auto; font-size: 14px; }
+.fwpIndustryBadge, .fwpFlaggedPill, .fwpReviewStatus { font-size: 12px; line-height: 1.4; padding: 4px 9px; }
+.fwpTimeAgo, .fwpCardFooterMeta, .fwpPaginationInfo { font-size: 13px; line-height: 1.5; }
+.fwpCardSnippet { font-size: 15px; line-height: 1.65; }
+.fwpDetailDl { font-size: 14px; line-height: 1.6; }
+.fwpReviewContentBox { font-size: 15px; line-height: 1.6; }
+.fwpQuoteBox { font-size: 15px; line-height: 1.7; }
+.fwpWarningAlert { font-size: 14px; line-height: 1.6; }
+.fwpRejectBtn, .fwpApproveBtn { min-height: 44px; height: auto; font-size: 14px; }
+.fwpEmptyDetail { font-size: 15px; line-height: 1.6; }
+.fwpAdminFooter { font-size: 14px; }
+.fwpDashboardInfo { font-size: 14px; line-height: 1.6; }
+.fwpDashboardReviewLink { min-height: 44px; font-size: 14px; }
+@media (max-width: 600px) {
+  .fwpAdmin-titleRow h1 { font-size: 27px; }
+  .fwpAdmin-statCard strong { font-size: 25px; }
+  .fwpAdmin-main { padding: 20px 16px; }
+  .fwpCardTop, .fwpModHeader { gap: 10px; flex-wrap: wrap; }
+  .fwpModActions { grid-template-columns: 1fr; }
+}
