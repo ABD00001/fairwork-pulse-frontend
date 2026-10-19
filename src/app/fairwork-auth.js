@@ -172,6 +172,41 @@ export async function redeemRegistration(type, code) {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify({ code }),
   });
+
+  
+export async function resetPassword({ username }) {
+  return new Promise((resolve, reject) => {
+    cognitoUser(username.trim()).forgotPassword({
+      onSuccess: (result) => {
+        resolve(result);
+      },
+      onFailure: (error) => {
+        reject(error);
+      },
+      inputVerificationCode: (result) => {
+        resolve(result);
+      },
+    });
+  });
+}
+
+export async function confirmResetPassword({
+  username,
+  confirmationCode,
+  newPassword,
+}) {
+  return new Promise((resolve, reject) => {
+    cognitoUser(username.trim()).confirmPassword(
+      confirmationCode.trim(),
+      newPassword,
+      {
+        onSuccess: () => resolve({ success: true }),
+        onFailure: (error) => reject(error),
+      }
+    );
+  });
+}
+
   const result = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(result.message || `Registration failed (${res.status}).`);
   return result;
