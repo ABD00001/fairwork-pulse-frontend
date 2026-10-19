@@ -517,28 +517,22 @@ export default function LoginPage() {
               </div>
 
               <div className="fwpNewAccountText">
-                <strong>
-                  New to FairWorkPulse?
-                </strong>
-                <p>
-                  Create an employee account to start
-                  sharing reviews.
-                </p>
+                <strong>New to FairWorkPulse?</strong>
+                <p>Choose the account type you want to create.</p>
               </div>
+            </div>
 
-              <Link
-                href="/Login/EmployeeReg"
-                className="fwpCreateAccountBtn"
-              >
-                Create account
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "12px" }}>
+              <Link href="/Login/EmployeeReg/" className="fwpCreateAccountBtn" style={{ flex: "1 1 170px", textAlign: "center" }}>
+                Register as Employee
+              </Link>
+              <Link href="/Login/EmployerReg/" className="fwpCreateAccountBtn" style={{ flex: "1 1 170px", textAlign: "center" }}>
+                Register as Employer
               </Link>
             </div>
 
             <p className="fwpEmployerHelpText">
-              Employer accounts are provided by your
-              organisation. If you are an employer or
-              administrator, use the tools link provided
-              to you by your organisation.
+              Employer registration requires a code provided by a FairWorkPulse administrator.
             </p>
           </div>
         </div>
