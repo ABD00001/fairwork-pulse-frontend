@@ -53,7 +53,7 @@ export default function AdminNavbar() {
           <Link href="/Admin/admindashboard" className="fwpAdminNavbar-brand"><span className="fwpAdminNavbar-brandIcon"><Icon name="pulse" size={16} /></span><div><strong>FairWork Pulse</strong><small className="fwpBrandSubtitle">People · Feedback · Better Workplaces</small></div></Link>
         </div>
         <div className="fwpAdminNavbar-headerActions">
-          <button type="button" className="fwpAdminNavbar-iconBtn" aria-label="Notifications"><span className="fwpNotificationDot" /><Icon name="bell" size={18} /></button>
+        
           <div className="fwpAdminNavbar-userProfile"><div className="fwpAdminNavbar-avatar">A</div><div><strong>Admin</strong><small>System Administrator</small></div></div>
         </div>
       </header>
