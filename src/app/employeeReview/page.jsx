@@ -757,21 +757,7 @@ export default function EmployeeReview() {
 
         <div className="fwpEmployee-headerActions desktop-only">
 
-          <button
-
-            type="button"
-
-            className="fwpEmployee-notificationButton"
-
-            aria-label="Open notifications"
-
-          >
-
-            <Icon name="bell" size={18} />
-
-            <span className="fwpBadge">3</span>
-
-          </button>
+         
 
           <div className="fwpEmployee-account">
 
