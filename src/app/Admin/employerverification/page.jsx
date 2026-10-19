@@ -151,7 +151,7 @@ export default function EmployerVerificationPage() {
               </> : <div className="fwpEV-empty"><div className="fwpEV-emptyIcon">#</div><strong>No new codes generated</strong><p>Choose a company and generate codes to display them here.</p></div>}
             </section>
           </div>
-          <div className="fwpEV-note"><strong>How it works</strong><p>Admin generates a code → Employer registers and redeems it → The backend verifies the code and associates the employer with the company.</p></div>
+          
         </main>
       </div>
     </div>
