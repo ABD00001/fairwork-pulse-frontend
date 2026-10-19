@@ -767,3 +767,10 @@ body {
   .fwpCardTop, .fwpModHeader { gap: 10px; flex-wrap: wrap; }
   .fwpModActions { grid-template-columns: 1fr; }
 }
+
+
+/* Keep dashboard content below the fixed 64px navbar */
+.fwpAdminDashboard-shell {
+  padding-top: 64px;
+}
+
