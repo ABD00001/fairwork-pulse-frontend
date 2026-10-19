@@ -735,3 +735,16 @@ body {
     justify-content: center;
   }
 }
+
+/* Fix Review Moderation heading hidden behind fixed navbar */
+
+.fwpReviewMod-main {
+  padding-top: 100px !important;
+}
+
+@media (max-width: 900px) {
+  .fwpReviewMod-main {
+    padding-top: 100px !important;
+  }
+}
+
