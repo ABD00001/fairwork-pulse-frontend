@@ -51,38 +51,4 @@
 .fwpChartNote { margin: 12px 0 0; text-align: center; color: #7b879b; font-size: 12px; }
 @media (max-width: 640px) { .fwpChartCard { padding: 20px 16px; } .fwpChartTopline { flex-wrap: wrap; gap: 3px 14px; } .fwpChartCard .fwpChartLegend { gap: 12px 18px; } .fwpChartCard .fwpLegendItem { font-size: 11px; } }
 
-/* My Insights heading — matches Employee Review */
 
-.fwpInsightsHeaderBar {
-  margin-bottom: 28px;
-}
-
-.fwpInsightsHeaderBar h1 {
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  color: #0f172a;
-  margin: 0 0 6px 0;
-}
-
-.fwpInsightsSubtitle {
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #64748b;
-  margin: 0;
-}
-
-.fwpInsightsDesc {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #64748b;
-  margin: 6px 0 0;
-}
-
-@media (max-width: 640px) {
-  .fwpInsightsHeaderBar h1 {
-    font-size: 30px;
-  }
-}
