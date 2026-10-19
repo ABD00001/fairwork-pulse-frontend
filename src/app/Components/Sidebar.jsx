@@ -1,15 +1,14 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { signOut } from "../fairwork-auth";
+import "./Sidebar.css";
 
 export default function Sidebar({ sidebarOpen, setSidebarOpen, Icon }) {
   const pathname = usePathname();
   const router = useRouter();
-
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
 
@@ -22,18 +21,11 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, Icon }) {
 
   const handleLogout = async () => {
     if (loggingOut) return;
-
     setLoggingOut(true);
     setLogoutError("");
-
     try {
-      // Sign out of the current AWS Cognito session.
       await signOut();
-
-      // Close the mobile sidebar.
-      setSidebarOpen(false);
-
-      // Redirect to the login page.
+      setSidebarOpen?.(false);
       router.replace("/Login");
       router.refresh();
     } catch (error) {
@@ -45,13 +37,12 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, Icon }) {
 
   return (
     <>
-      {/* Mobile Drawer Backdrop */}
       <div
         className={`fwpEmployee-sidebarBackdrop ${sidebarOpen ? "open" : ""}`}
-        onClick={() => setSidebarOpen(false)}
+        onClick={() => setSidebarOpen?.(false)}
+        aria-hidden="true"
       />
-
-      <aside className={`fwpEmployee-sidebar ${sidebarOpen ? "open" : ""}`}>
+      <aside className={`fwpEmployee-sidebar fwpEmployee-fixedSidebar ${sidebarOpen ? "open" : ""}`} aria-label="Employee sidebar">
         <div className="fwpEmployee-sidebarTop">
           <div className="fwpEmployee-mobileUserCard">
             <div className="fwpEmployee-accountMobile">
@@ -62,38 +53,22 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, Icon }) {
               </div>
             </div>
           </div>
-
-          <nav
-            className="fwpEmployee-navigation"
-            aria-label="Employee navigation"
-          >
-            {navItems.map((item) => {
-              const isActive = pathname === item.href;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`fwpEmployee-navItem ${
-                    isActive ? "fwpEmployee-active" : ""
-                  }`}
-                  onClick={() => setSidebarOpen(false)}
-                >
-                  <Icon name={item.icon} />
-                  {item.name}
-                </Link>
-              );
-            })}
+          <nav className="fwpEmployee-navigation" aria-label="Employee navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`fwpEmployee-navItem ${pathname === item.href ? "fwpEmployee-active" : ""}`}
+                onClick={() => setSidebarOpen?.(false)}
+              >
+                <Icon name={item.icon} />
+                {item.name}
+              </Link>
+            ))}
           </nav>
         </div>
-
         <div className="fwpEmployee-sidebarBottom">
-        
-
-          {logoutError && (
-            <p role="alert">{logoutError}</p>
-          )}
-
+          {logoutError && <p className="fwpEmployee-logoutError" role="alert">{logoutError}</p>}
           <button
             type="button"
             className="fwpEmployee-navItem fwpEmployee-logout"
