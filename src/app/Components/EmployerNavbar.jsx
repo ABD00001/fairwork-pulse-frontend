@@ -132,9 +132,7 @@ export default function EmployerNavbar({ searchQuery = "", onSearchChange }) {
 
         {/* Right User Profile / Notifications */}
         <div className="fwpNavbar-headerActions">
-          <button type="button" className="fwpNavbar-notificationBtn" aria-label="Notifications">
-            <Icon name="bell" size={18} />
-          </button>
+          
 
           <div className="fwpNavbar-userProfile">
             <div className="fwpNavbar-avatar">N</div>
