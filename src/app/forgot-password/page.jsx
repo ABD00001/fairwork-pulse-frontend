@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { resetPassword, confirmResetPassword } from "aws-amplify/auth";
+import { resetPassword, confirmResetPassword } from "../fairwork-auth";
 import "../Login/authSteps.css";
 
 export default function ForgotPasswordPage() {
@@ -18,22 +18,26 @@ export default function ForgotPasswordPage() {
   const [info, setInfo] = useState("");
   const [lastSent, setLastSent] = useState(0);
 
+  const [secondsLeft, setSecondsLeft] = useState(0);
+
+  useEffect(() => {
+    if (!secondsLeft) return;
+    const timer = setTimeout(() => setSecondsLeft((n) => Math.max(0, n - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [secondsLeft]);
+
   async function sendCode(e) {
     e?.preventDefault();
-    if (busy || (lastSent && Date.now() - lastSent < 60000)) return;
+    if (busy || secondsLeft > 0) return;
     setBusy(true);
     setError("");
     setInfo("");
     try {
       const result = await resetPassword({ username: email.trim() });
       setLastSent(Date.now());
-      if (result.nextStep?.resetPasswordStep === "DONE") {
-        setStep("done");
-        setInfo("Your password reset is complete. You can sign in.");
-      } else {
-        setStep("confirm");
-        setInfo("If your account supports email recovery, a reset code has been sent. Check your inbox and spam folder.");
-      }
+      setSecondsLeft(60);
+      setStep("confirm");
+      setInfo("If your account supports email recovery, a reset code has been sent. Check your inbox and spam folder.");
     } catch (err) {
       setError(err.message || "Unable to request a password reset.");
     } finally {
@@ -127,11 +131,11 @@ export default function ForgotPasswordPage() {
             </form>
             <div className="fwpAuthFooter">
               <p>Didn't receive the reset code?</p>
-              <button className="fwpAuthSecondary" type="button" disabled={busy || Date.now() - lastSent < 60000}
+              <button className="fwpAuthSecondary" type="button" disabled={busy || secondsLeft > 0}
                 onClick={() => sendCode()}>
-                Resend reset code
+                {secondsLeft > 0 ? `Resend in ${secondsLeft}s` : "Resend reset code"}
               </button>
-              <p style={{ fontSize: 13 }}>For security, wait 60 seconds between requests. If the button remains disabled, refresh this page and request a new code.</p>
+              <p style={{ fontSize: 13 }}>For security, wait 60 seconds between requests.</p>
             </div>
           </>
         )}
