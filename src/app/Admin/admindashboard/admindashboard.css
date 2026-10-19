@@ -769,8 +769,10 @@ body {
 }
 
 
-/* Keep dashboard content below the fixed 64px navbar */
-.fwpAdminDashboard-shell {
-  padding-top: 64px;
+
+/* Fix dashboard heading hidden behind navbar */
+.fwpAdminDashboard-main {
+  padding-top: 96px !important;
 }
+
 
