@@ -172,7 +172,7 @@ export default function InsightsPage() {
           <div className="fwpChartCard"><h2>Wellbeing Trends</h2>{trends.length ? <TrendChart trends={trends} /> : <p className="fwpInsightsState">No check-ins during this period yet.</p>}</div>
           <div className="fwpTableCard"><div className="fwpTableHeaderTitle"><h2>Recent Check-ins</h2><span className="fwpInsightsCount">{insights.totalCheckins} in selected period</span></div><div className="fwpTableWrapper"><table className="fwpInsightsTable"><thead><tr><th>DATE</th><th>WORKLOAD</th><th>STRESS</th><th>SHIFT PRESSURE</th><th>WORK-LIFE BALANCE</th></tr></thead><tbody>{history.map((row) => <tr key={row.checkinId}><td className="fwpDateTd">{formatDate(row.date)}</td><td>{row.workload}</td><td>{row.stress}</td><td>{row.shiftPressure}</td><td>{row.workLifeBalance}</td></tr>)}</tbody></table>{history.length === 0 && <p className="fwpInsightsState">No recent check-ins to show.</p>}</div></div>
         </>}
-        <div className="fwpInsightsFooter"><p>Your insights are personal. Employers should only receive privacy-protected aggregated data.</p><Link href="/wellbeing" className="fwpInsightsNewCheckin">Complete a Wellbeing Check-in</Link></div>
+        <div className="fwpInsightsFooter"><p>Your insights are personal. Employers should only receive privacy-protected aggregated data.</p></div>
       </main>
     </div>
   </div>;
