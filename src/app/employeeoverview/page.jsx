@@ -322,21 +322,7 @@ return () => { active = false; };
 
         <div className="fwpEmployee-headerActions desktop-only">
 
-          <button
-
-            type="button"
-
-            className="fwpEmployee-notificationButton"
-
-            aria-label="Open notifications"
-
-            onClick={() => setPanel("notifications")}
-
-          >
-
-            <Icon name="bell" size={18} />
-
-          </button>
+         
 
           <button
 
