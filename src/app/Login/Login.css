@@ -1,0 +1,446 @@
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-body: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg-body);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base Shell */
+.fwpLoginShell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.fwpLoginContainer {
+  width: 100%;
+  max-width: 1140px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Left Hero Column */
+.fwpLoginHeroCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.fwpLoginBrandHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.fwpLoginBrandIcon {
+  width: 32px;
+  height: 32px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpLoginBrandTitle {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.1;
+}
+
+.fwpLoginBrandSubtitle {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.fwpLoginHeroText {
+  margin-bottom: 32px;
+}
+
+.fwpLoginHeroText h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.fwpLoginHeroText p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Visual Mockup & Feature Badges */
+.fwpLoginVisualDeck {
+  position: relative;
+  border-radius: 16px;
+  padding-top: 10px;
+}
+
+.fwpFeatureBadgesColumn {
+  position: absolute;
+  top: 10px;
+  left: -20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.fwpBadgeItem {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: white;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border);
+}
+
+.fwpBadgeItem.blue { color: var(--blue); }
+.fwpBadgeItem.green { color: #16a34a; }
+.fwpBadgeItem.teal { color: #0d9488; }
+
+.fwpFeatureHighlightBox {
+  position: absolute;
+  top: 10px;
+  left: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  z-index: 10;
+}
+
+.fwpFeatureHighlightBox strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fwpFeatureHighlightBox p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpMockupContainer {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+}
+
+.fwpLaptopImg {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right Card Column */
+.fwpLoginCardCol {
+  display: flex;
+  justify-content: center;
+}
+
+.fwpLoginCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+}
+
+.fwpCardBrandHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fwpCardBrandIcon {
+  width: 28px;
+  height: 28px;
+  background: var(--blue);
+  color: white;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpCardBrandHeader h2 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.fwpCardBrandHeader small {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.fwpCardWelcomeText {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.fwpCardWelcomeText h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  color: var(--ink);
+}
+
+.fwpCardWelcomeText p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Form Styling */
+.fwpLoginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fwpInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpInputGroup label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fwpInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fwpInputIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.fwpInputWrapper input {
+  width: 100%;
+  height: 42px;
+  padding: 0 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.fwpInputWrapper input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(68, 89, 219, 0.15);
+}
+
+.fwpTogglePasswordBtn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.fwpForgotPasswordRow {
+  text-align: right;
+  margin-top: -4px;
+}
+
+.fwpForgotPasswordRow a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.fwpForgotPasswordRow a:hover {
+  text-decoration: underline;
+}
+
+.fwpSubmitBtn {
+  height: 42px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.fwpSubmitBtn:hover {
+  background: var(--blue-hover);
+}
+
+/* Divider */
+.fwpDividerRow {
+  position: relative;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.fwpDividerRow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.fwpDividerRow span {
+  position: relative;
+  background: white;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* New Account Box */
+.fwpNewAccountCard {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fwpUserIconSquare {
+  width: 32px;
+  height: 32px;
+  background: #e0e7ff;
+  color: var(--blue);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpNewAccountText {
+  flex: 1;
+}
+
+.fwpNewAccountText strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fwpNewAccountText p {
+  margin: 0;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.fwpCreateAccountBtn {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  background: white;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fwpEmployerHelpText {
+  font-size: 10px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Responsive Layout */
+@media (max-width: 960px) {
+  .fwpLoginContainer {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .fwpLoginHeroCol {
+    text-align: center;
+    align-items: center;
+  }
+
+  .fwpFeatureBadgesColumn,
+  .fwpFeatureHighlightBox {
+    display: none;
+  }
+
+  .fwpLaptopImg {
+    height: 200px;
+  }
+}

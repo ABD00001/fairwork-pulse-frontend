@@ -1,0 +1,222 @@
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-body: #f8fafc;
+}
+
+/* Header Container */
+.fwpNavbar-header {
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.fwpNavbar-brand {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e293b;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fwpNavbar-brandIcon {
+  width: 28px;
+  height: 28px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpNavbar-brandAccent {
+  color: var(--blue);
+}
+
+.fwpNavbar-searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 0 12px;
+  width: 320px;
+  height: 36px;
+}
+
+.fwpNavbar-searchBar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+  outline: none;
+  color: var(--ink);
+}
+
+.fwpNavbar-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fwpNavbar-notificationBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fwpNavbar-userProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fwpNavbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: white;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.fwpNavbar-userProfile strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.fwpNavbar-userProfile small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpNavbar-menuToggle {
+  display: none;
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+/* Sidebar Drawer Layout */
+.fwpNavbar-sidebar {
+  width: 240px;
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+}
+
+.fwpNavbar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpNavbar-navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.fwpNavbar-navItem:hover {
+  background: #f8fafc;
+  color: var(--ink);
+}
+
+.fwpNavbar-active {
+  background: #eef2ff !important;
+  color: var(--blue) !important;
+}
+
+.fwpNavbar-logout {
+  color: #ef4444;
+}
+
+.fwpNavbar-mobileDrawerHeader,
+.fwpNavbar-mobileUserCard {
+  display: none;
+}
+
+.fwpNavbar-sidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+}
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+  .fwpNavbar-menuToggle { display: grid; }
+  .fwpNavbar-searchBar { display: none; }
+  .fwpNavbar-headerActions { display: none; }
+
+  .fwpNavbar-mobileDrawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fwpNavbar-sidebar {
+    top: 0;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 60;
+  }
+
+  .fwpNavbar-sidebar.open { transform: translateX(0); }
+  .fwpNavbar-sidebarBackdrop.open { display: block; }
+}

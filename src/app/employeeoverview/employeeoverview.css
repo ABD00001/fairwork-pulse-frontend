@@ -1,0 +1,651 @@
+﻿@import "tailwindcss";
+
+:root {
+  --blue: #4f46e5;
+  --blue-hover: #4338ca;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-subtle: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fbfcfe;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Outer Layout */
+.fwpEmployee-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.fwpEmployee-header {
+  height: 72px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.fwpEmployee-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fwpEmployee-brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.fwpEmployee-brandAccent {
+  color: var(--blue);
+}
+
+.fwpEmployee-brandIcon {
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.fwpEmployee-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fwpEmployee-menuToggle {
+  display: none;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fwpEmployee-notificationButton {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background 0.2s;
+}
+
+.fwpEmployee-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.fwpEmployee-account strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.fwpEmployee-account small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Sidebar & Mobile User Controls */
+.fwpEmployee-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.fwpEmployee-sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 50;
+}
+
+.fwpEmployee-mobileUserCard {
+  display: none; /* Only active on mobile inside drawer */
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.fwpEmployee-accountMobile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.fwpEmployee-avatar {
+  width: 36px;
+  height: 36px;
+  background: #eef2ff;
+  color: var(--blue);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpEmployee-accountMobile strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.fwpEmployee-accountMobile small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpEmployee-notificationButtonMobile {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fwpEmployee-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpEmployee-navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.fwpEmployee-navItem:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.fwpEmployee-active {
+  background: #eef2ff !important;
+  color: var(--blue) !important;
+}
+
+.fwpEmployee-logout {
+  color: #ef4444;
+}
+
+.fwpEmployee-logout:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.fwpEmployee-sidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+}
+
+/* Main Content */
+.fwpEmployee-main {
+  flex: 1;
+  padding: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.fwpEmployee-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.fwpEmployee-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.fwpEmployee-welcome h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 8px 0;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.fwpEmployee-subtitle {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.fwpEmployee-voiceBanner {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #166534;
+  max-width: 340px;
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.05);
+}
+
+.fwpEmployee-voiceBanner strong {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fwpEmployee-demoLabel {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+.fwpEmployee-actionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.fwpEmployee-actionCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.fwpEmployee-iconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.fwpEmployee-iconBox.fwpEmployee-blue {
+  background: #eef2ff;
+  color: var(--blue);
+}
+
+.fwpEmployee-iconBox.fwpEmployee-green {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.fwpEmployee-actionCard h2 {
+  font-size: 20px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.fwpEmployee-actionCard p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 24px 0;
+}
+
+.fwpEmployee-primaryButton {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--blue);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fwpEmployee-greenButton {
+  background: #16a34a !important;
+}
+
+.fwpEmployee-decorativeIcon {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.fwpEmployee-sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.fwpEmployee-recordGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.fwpEmployee-recordCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.fwpEmployee-purpleCard {
+  background: #faf5ff;
+  border-color: #f3e8ff;
+}
+
+.fwpEmployee-recordHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.fwpEmployee-recordLabel {
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.5px;
+}
+
+.fwpEmployee-purpleText {
+  color: #9333ea !important;
+}
+
+.fwpEmployee-smallIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpEmployee-smallIcon.fwpEmployee-blue {
+  background: #eef2ff;
+  color: var(--blue);
+}
+
+.fwpEmployee-smallIcon.fwpEmployee-purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.fwpEmployee-status {
+  font-size: 12px;
+  background: #f0fdf4;
+  color: #16a34a;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.fwpEmployee-recordCard h3 {
+  font-size: 16px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.fwpEmployee-quote {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0 0 20px 0;
+}
+
+.fwpEmployee-recordFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 16px;
+}
+
+.fwpEmployee-recordFooter small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fwpEmployee-outlineButton {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Modal */
+.fwpEmployee-dialog {
+  border: none;
+  border-radius: 24px;
+  padding: 0;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.fwpEmployee-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.fwpEmployee-dialogContent {
+  padding: 28px;
+}
+
+.fwpEmployee-dialogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.fwpEmployee-dialogHeader h2 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.fwpEmployee-closeButton {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.fwpEmployee-dialog h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.fwpEmployee-dialog p,
+.fwpEmployee-insightList > div {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.fwpEmployee-dialog small {
+  font-size: 13px;
+  color: var(--muted);
+  display: block;
+  margin-top: 20px;
+}
+
+.fwpEmployee-insightList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.fwpEmployee-insightList > div {
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg-subtle);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Media Query Rules */
+@media (max-width: 900px) {
+  .fwpEmployee-menuToggle {
+    display: grid;
+  }
+
+  /* Hide Desktop Header Actions */
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* Show Mobile User Header in Drawer */
+  .fwpEmployee-mobileUserCard {
+    display: flex;
+  }
+
+  .fwpEmployee-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    background: white;
+    transform: translateX(-100%);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    padding-top: 20px;
+  }
+
+  .fwpEmployee-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .fwpEmployee-sidebarBackdrop.open {
+    display: block;
+  }
+
+  .fwpEmployee-main {
+    padding: 24px 16px;
+  }
+
+  .fwpEmployee-actionGrid,
+  .fwpEmployee-recordGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .fwpEmployee-welcome {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .fwpEmployee-voiceBanner {
+    max-width: 100%;
+  }
+}

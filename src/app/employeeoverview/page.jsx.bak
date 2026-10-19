@@ -1,0 +1,401 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import styles from "./employeeoverview.module.css";
+
+function Icon({ name, size = 20, ...props }) {
+  const paths = {
+    home: (
+      <>
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />
+      </>
+    ),
+    review: (
+      <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+    ),
+    heart: (
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+    ),
+    insights: (
+      <>
+        <path d="m3 17 6-6 4 4 8-10" />
+        <path d="M15 5h6v6" />
+      </>
+    ),
+    settings: (
+      <>
+        <circle cx="12" cy="12" r="3" />
+        <path d="m9 3-.6 2.2-2 .9-2-.6-2 3.5 1.6 1.6v2.8L2.4 15l2 3.5 2-.6 2 .9L9 21h4l.6-2.2 2-.9 2 .6 2-3.5-1.6-1.6v-2.8L19.6 9l-2-3.5-2 .6-2-.9L13 3Z" />
+      </>
+    ),
+    logout: (
+      <>
+        <path d="M9 3H4v18h5M10 12h11m-4-4 4 4-4 4" />
+      </>
+    ),
+    bell: (
+      <>
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+      </>
+    ),
+    document: (
+      <>
+        <path d="M14 2H5v20h14V7Z" />
+        <path d="M14 2v5h5M8 12h8M8 16h8" />
+      </>
+    ),
+    leaf: (
+      <>
+        <path d="M20 3c-3 4-11 0-15 7-4 8 7 14 13 7 3-4 2-10 2-14Z" />
+        <path d="M3 22c2-7 6-10 12-12" />
+      </>
+    ),
+    pulse: (
+      <path d="M2 12h4l3-8 4 16 3-12 2 4h4" />
+    ),
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      {paths[name] || paths.document}
+    </svg>
+  );
+}
+
+const sampleReview = {
+  company: "Company 03",
+  text: "Flexible working and learning opportunities. The team is supportive, although communication around shift changes could be improved.",
+  status: "Approved",
+  date: "15 Jul 2026",
+};
+
+const sampleCheckIn = {
+  title: "Workplace Wellbeing",
+  summary: "You reported a generally positive week.",
+  date: "28 Jul 2026",
+  workload: "Manageable",
+  shiftPressure: "Moderate",
+  workLifeBalance: "Good",
+};
+
+export default function EmployeeOverview() {
+  const [panel, setPanel] = useState(null);
+
+  const panelTitles = {
+    reviews: "Your latest review",
+    wellbeing: "Your latest wellbeing check-in",
+    insights: "Your wellbeing insights",
+    write: "Write a review",
+    checkin: "Wellbeing check-in",
+    notifications: "Notifications",
+    account: "Employee account",
+    settings: "Settings",
+  };
+
+  function closePanel() {
+    setPanel(null);
+  }
+
+  return (
+    <div className={styles.shell}>
+      <header className={styles.header}>
+        <Link href="/" className={styles.brand}>
+          <span className={styles.brandRow}>
+            <span className={styles.brandIcon}>
+              <Icon name="pulse" size={21} />
+            </span>
+            <span>
+              FairWork<span className={styles.brandAccent}>Pulse</span>
+            </span>
+          </span>
+          <small>People. Feedback. Better Workplaces.</small>
+        </Link>
+
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.notificationButton}
+            aria-label="Open notifications"
+            onClick={() => setPanel("notifications")}
+          >
+            <Icon name="bell" />
+          </button>
+
+          {/* Text-only account button: no photo or avatar */}
+          <button
+            type="button"
+            className={styles.account}
+            onClick={() => setPanel("account")}
+          >
+            <span>
+              <strong>Employee</strong>
+              <small>Employee Account</small>
+            </span>
+            <span aria-hidden="true">⌄</span>
+          </button>
+        </div>
+      </header>
+
+      <div className={styles.body}>
+        <aside className={styles.sidebar}>
+          <nav className={styles.navigation} aria-label="Employee navigation">
+            <Link
+              href="/employeeoverview"
+              className={`${styles.navItem} ${styles.active}`}
+              aria-current="page"
+            >
+              <Icon name="home" />
+              Overview
+            </Link>
+
+            <button
+              className={styles.navItem}
+              onClick={() => setPanel("reviews")}
+            >
+              <Icon name="review" />
+              Reviews
+            </button>
+
+            <button
+              className={styles.navItem}
+              onClick={() => setPanel("wellbeing")}
+            >
+              <Icon name="heart" />
+              Wellbeing
+            </button>
+
+            <button
+              className={styles.navItem}
+              onClick={() => setPanel("insights")}
+            >
+              <Icon name="insights" />
+              Insights
+            </button>
+          </nav>
+
+          <div className={styles.sidebarBottom}>
+            <button
+              className={styles.navItem}
+              onClick={() => setPanel("settings")}
+            >
+              <Icon name="settings" />
+              Settings
+            </button>
+
+            <Link
+              href="/"
+              className={`${styles.navItem} ${styles.logout}`}
+            >
+              <Icon name="logout" />
+              Back to homepage
+            </Link>
+          </div>
+        </aside>
+
+        <main className={styles.main}>
+          <section className={styles.welcome}>
+            <div>
+              <p className={styles.eyebrow}>OVERVIEW</p>
+              <h1>Welcome back! <span aria-hidden="true">👋</span></h1>
+              <p className={styles.subtitle}>
+                Here&apos;s a quick summary and what you can do on FairWork Pulse.
+              </p>
+            </div>
+
+            <div className={styles.voiceBanner}>
+              <strong>Your voice helps build fairer workplaces.</strong>
+              <Icon name="leaf" size={42} />
+            </div>
+          </section>
+
+          <div className={styles.demoLabel}>Preview · Sample records</div>
+
+          <section className={styles.actionGrid} aria-label="Quick actions">
+            <article className={`${styles.actionCard} ${styles.reviewCard}`}>
+              <span className={`${styles.iconBox} ${styles.blue}`}>
+                <Icon name="review" />
+              </span>
+
+              <h2>Share Your Experience</h2>
+              <p>
+                Write an anonymous review about your workplace and help others.
+              </p>
+
+              <button
+                className={styles.primaryButton}
+                onClick={() => setPanel("write")}
+              >
+                Write a Review <span aria-hidden="true">→</span>
+              </button>
+
+              <Icon
+                name="document"
+                size={76}
+                className={styles.decorativeIcon}
+              />
+            </article>
+
+            <article className={`${styles.actionCard} ${styles.wellbeingCard}`}>
+              <span className={`${styles.iconBox} ${styles.green}`}>
+                <Icon name="heart" />
+              </span>
+
+              <h2>Wellbeing Check-In</h2>
+              <p>Take a quick check-in about how you&apos;re feeling at work.</p>
+
+              <button
+                className={`${styles.primaryButton} ${styles.greenButton}`}
+                onClick={() => setPanel("checkin")}
+              >
+                Start Check-In <span aria-hidden="true">→</span>
+              </button>
+
+              <Icon
+                name="heart"
+                size={76}
+                className={styles.decorativeIcon}
+              />
+            </article>
+          </section>
+
+          <section className={styles.recentSection}>
+            <h2 className={styles.sectionTitle}>Continue where you left off</h2>
+
+            <div className={styles.recordGrid}>
+              <article className={styles.recordCard}>
+                <div className={styles.recordHeader}>
+                  <div className={styles.recordLabel}>
+                    <span className={`${styles.smallIcon} ${styles.blue}`}>
+                      <Icon name="document" size={15} />
+                    </span>
+                    YOUR LATEST REVIEW
+                  </div>
+
+                  <span className={styles.status}>{sampleReview.status}</span>
+                </div>
+
+                <h3>{sampleReview.company}</h3>
+                <p className={styles.quote}>
+                  &ldquo;Flexible working and learning opportunities...&rdquo;
+                </p>
+
+                <div className={styles.recordFooter}>
+                  <small>Submitted {sampleReview.date}</small>
+                  <button
+                    className={styles.outlineButton}
+                    onClick={() => setPanel("reviews")}
+                  >
+                    View Review
+                  </button>
+                </div>
+              </article>
+
+              <article className={`${styles.recordCard} ${styles.purpleCard}`}>
+                <div className={styles.recordHeader}>
+                  <div className={`${styles.recordLabel} ${styles.purpleText}`}>
+                    <span className={`${styles.smallIcon} ${styles.purple}`}>
+                      <Icon name="heart" size={15} />
+                    </span>
+                    YOUR LATEST WELLBEING CHECK-IN
+                  </div>
+                </div>
+
+                <h3>{sampleCheckIn.title}</h3>
+                <p className={styles.quote}>
+                  &ldquo;{sampleCheckIn.summary}&rdquo;
+                </p>
+
+                <div className={styles.recordFooter}>
+                  <small>Completed {sampleCheckIn.date}</small>
+                  <button
+                    className={`${styles.outlineButton} ${styles.purpleText}`}
+                    onClick={() => setPanel("insights")}
+                  >
+                    View Insights
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      {panel && (
+        <dialog
+          open
+          ref={(element) => {
+            if (element && !element.matches(":modal")) {
+              element.close();
+              element.showModal();
+            }
+          }}
+          className={styles.dialog}
+          aria-labelledby="employee-panel-title"
+          onCancel={closePanel}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closePanel();
+          }}
+        >
+          <div className={styles.dialogContent}>
+            <div className={styles.dialogHeader}>
+              <h2 id="employee-panel-title">{panelTitles[panel]}</h2>
+              <button
+                autoFocus
+                className={styles.closeButton}
+                aria-label="Close"
+                onClick={closePanel}
+              >
+                ×
+              </button>
+            </div>
+
+            {panel === "reviews" ? (
+              <>
+                <span className={styles.status}>{sampleReview.status}</span>
+                <h3>{sampleReview.company}</h3>
+                <p>{sampleReview.text}</p>
+                <small>Submitted {sampleReview.date} · Sample record</small>
+              </>
+            ) : panel === "wellbeing" || panel === "insights" ? (
+              <>
+                <p>{sampleCheckIn.summary}</p>
+                <dl className={styles.insightList}>
+                  <div><dt>Workload</dt><dd>{sampleCheckIn.workload}</dd></div>
+                  <div><dt>Shift pressure</dt><dd>{sampleCheckIn.shiftPressure}</dd></div>
+                  <div><dt>Work-life balance</dt><dd>{sampleCheckIn.workLifeBalance}</dd></div>
+                </dl>
+                <small>Completed {sampleCheckIn.date} · Sample record</small>
+              </>
+            ) : panel === "notifications" ? (
+              <p>You have no notifications in this preview.</p>
+            ) : panel === "account" ? (
+              <p>
+                Employee account preview. No user is signed in yet.
+              </p>
+            ) : panel === "settings" ? (
+              <p>Account settings will be available once login is connected.</p>
+            ) : (
+              <p>
+                {panel === "write" ? "The review form" : "The check-in form"} will
+                be added in the next stage. No information is submitted from
+                this preview.
+              </p>
+            )}
+          </div>
+        </dialog>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,636 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-subtle: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fwpEmployee-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.fwpEmployee-header {
+  height: 72px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.fwpEmployee-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fwpEmployee-brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.fwpEmployee-brandAccent {
+  color: var(--blue);
+}
+
+.fwpEmployee-brandIcon {
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+
+.fwpBrandSubtitle {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.fwpEmployee-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fwpEmployee-menuToggle {
+  display: none;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fwpEmployee-notificationButton {
+  position: relative;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.fwpBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.fwpEmployee-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 4px 14px 4px 6px;
+  cursor: pointer;
+}
+
+.fwpAvatarCircle {
+  width: 32px;
+  height: 32px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.fwpEmployee-account strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.fwpEmployee-account small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Sidebar */
+.fwpEmployee-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.fwpEmployee-sidebar {
+  width: 250px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 50;
+}
+
+.fwpEmployee-mobileUserCard {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.fwpEmployee-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpEmployee-navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.fwpEmployee-navItem:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.fwpEmployee-active {
+  background: #eef2ff !important;
+  color: var(--blue) !important;
+}
+
+.fwpEmployee-logout {
+  color: #ef4444;
+}
+
+.fwpEmployee-sidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+}
+
+/* Main Dashboard Container */
+.fwpEmployee-main {
+  flex: 1;
+  padding: 36px 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.fwpPageTitleBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.fwpPageTitleBar h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.fwpPageTitleBar p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.fwpWriteBtn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.fwpWriteBtn:hover {
+  background: var(--blue-hover);
+}
+
+/* Metric Cards */
+.fwpStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.fwpStatCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.fwpStatIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpStatIcon.blue { background: #eef2ff; color: var(--blue); }
+.fwpStatIcon.green { background: #f0fdf4; color: #16a34a; }
+.fwpStatIcon.orange { background: #fff7ed; color: #ea580c; }
+.fwpStatIcon.red { background: #fef2f2; color: #ef4444; }
+
+.fwpStatCard small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.fwpStatCard strong {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Table Card */
+.fwpTableCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.fwpTableWrapper {
+  overflow-x: auto;
+}
+
+.fwpTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.fwpTable th {
+  background: #fafbfd;
+  padding: 16px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fwpTable td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+/* Cells */
+.fwpCompanyCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fwpCompanyBadge {
+  width: 36px;
+  height: 36px;
+  background: #eef2ff;
+  color: var(--blue);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpCompanyCell strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.fwpCompanyCell small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpSnippetCell {
+  color: var(--muted);
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fwpTableStars {
+  display: flex;
+  gap: 2px;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.fwpTableStars .active {
+  color: #f59e0b;
+}
+
+/* Status Tags */
+.fwpStatusTag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fwpStatusTag.approved { background: #f0fdf4; color: #16a34a; }
+.fwpStatusTag.pending { background: #fff7ed; color: #ea580c; }
+.fwpStatusTag.rejected { background: #fef2f2; color: #ef4444; }
+
+/* Employer Response */
+.fwpResponseBadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fwpResponseBadge.yes { background: #eef2ff; color: var(--blue); }
+.fwpResponseBadge.no { background: #f1f5f9; color: #94a3b8; }
+
+.fwpDateCell {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.fwpActionCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fwpViewBtn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.fwpViewBtn:hover {
+  background: var(--bg-subtle);
+}
+
+.fwpMoreBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpMoreBtn:hover {
+  background: #f1f5f9;
+  color: var(--ink);
+}
+
+/* Table Footer & Pagination */
+.fwpTableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fwpPagination {
+  display: flex;
+  gap: 6px;
+}
+
+.fwpPageBtn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.fwpPageBtn.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.fwpPageBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal Popup */
+.fwpModalDialog {
+  position: fixed;
+  inset: 0;
+  border: none;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  z-index: 100;
+}
+
+.fwpModalCard {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.fwpModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.fwpModalHeader h2 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+}
+
+.fwpModalHeader small {
+  color: var(--muted);
+}
+
+.fwpCloseBtn {
+  border: none;
+  background: #f1f5f9;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.fwpModalText {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Mobile & Tablet Adjustments */
+@media (max-width: 900px) {
+  .fwpEmployee-menuToggle {
+    display: grid;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .fwpBrandSubtitle {
+    display: none;
+  }
+
+  .fwpEmployee-mobileUserCard {
+    display: flex;
+  }
+
+  .fwpEmployee-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    background: white;
+    transform: translateX(-100%);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    padding-top: 20px;
+  }
+
+  .fwpEmployee-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .fwpEmployee-sidebarBackdrop.open {
+    display: block;
+  }
+
+  .fwpEmployee-main {
+    padding: 24px 16px;
+  }
+
+  .fwpStatsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .fwpPageTitleBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

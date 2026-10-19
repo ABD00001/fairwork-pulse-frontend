@@ -1,0 +1,748 @@
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-body: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg-body);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fwpEmployer-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Bar Classes */
+.fwpEmployer-header {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.fwpEmployer-brand {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e293b;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fwpEmployer-brandAccent {
+  color: var(--blue);
+}
+
+.fwpEmployer-searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 0 12px;
+  width: 320px;
+  height: 36px;
+}
+
+.fwpSearchIcon {
+  color: #94a3b8;
+}
+
+.fwpEmployer-searchBar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+  outline: none;
+  color: var(--ink);
+}
+
+.fwpEmployer-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fwpEmployer-menuToggle {
+  display: none;
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fwpEmployer-notificationBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fwpEmployer-userProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fwpEmployer-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: white;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.fwpEmployer-userProfile strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.fwpEmployer-userProfile small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Sidebar & Body Layout */
+.fwpEmployer-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.fwpEmployer-sidebar {
+  width: 240px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+}
+
+.fwpEmployer-mobileDrawerHeader,
+.fwpEmployer-mobileUserCard {
+  display: none;
+}
+
+.fwpEmployer-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpEmployer-navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.fwpEmployer-navItem:hover {
+  background: #f8fafc;
+  color: var(--ink);
+}
+
+.fwpEmployer-active {
+  background: #eef2ff !important;
+  color: var(--blue) !important;
+}
+
+.fwpEmployer-logout {
+  color: #ef4444;
+}
+
+.fwpEmployer-sidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+}
+
+.fwpEmployer-brandFooter {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.fwpEmployer-brandFooter strong {
+  display: block;
+  color: var(--ink);
+}
+
+/* Main Dashboard Layout */
+.fwpEmployer-main {
+  flex: 1;
+  margin-left: 240px;
+  padding: 32px;
+  max-width: 1200px;
+}
+
+.fwpEmployer-titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.fwpEmployer-titleRow h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.fwpEmployer-titleRow p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fwpQuotePill {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.fwpQuotePill small {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.fwpCompanyHeaderCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.fwpCompanyProfileInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fwpCompanyBadge {
+  width: 44px;
+  height: 44px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.fwpCompanyProfileInfo h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 2px 0;
+}
+
+.fwpCompanyProfileInfo p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fwpOutlineBtn {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Stats Grid */
+.fwpEmployer-statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.fwpEmployer-statCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.fwpStatTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.fwpStatTop small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.fwpStatTop strong {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.fwpStatIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpStatIcon.blue { background: #eef2ff; color: var(--blue); }
+.fwpStatIcon.orange { background: #fff7ed; color: #ea580c; }
+.fwpStatIcon.green { background: #f0fdf4; color: #16a34a; }
+.fwpStatIcon.lightGreen { background: #ecfdf5; color: #059669; }
+
+.fwpStatMeta {
+  margin: 0 0 12px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpStatLink {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.fwpStatLink.orange { color: #ea580c; }
+.fwpStatLink.green { color: #16a34a; }
+
+/* Content Grid */
+.fwpEmployer-contentGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.fwpPulseChartCard,
+.fwpRecentReviewsCard,
+.fwpQuickActionsSection {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.fwpChartHeader,
+.fwpRecentHeader,
+.fwpQuickHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.fwpChartHeader h3,
+.fwpRecentHeader h3,
+.fwpQuickHeader h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 2px 0;
+}
+
+.fwpChartHeader small,
+.fwpQuickHeader small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpSelectFilter {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fwpPulseSvg {
+  width: 100%;
+  height: 160px;
+}
+
+.fwpAxisText {
+  font-size: 9px;
+  fill: #94a3b8;
+}
+
+.fwpPulseXLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 0 20px;
+  margin-top: 4px;
+}
+
+.fwpPulseLegend {
+  display: flex;
+  gap: 16px;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 14px;
+  justify-content: center;
+}
+
+.fwpPulseLegend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fwpPulseLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.fwpPulseLegend i.blue { background: #3b82f6; }
+.fwpPulseLegend i.red { background: #ef4444; }
+.fwpPulseLegend i.orange { background: #f59e0b; }
+.fwpPulseLegend i.green { background: #22c55e; }
+
+.fwpPillMetricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.fwpPillCard {
+  background: var(--bg-body);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.fwpPillCard small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.fwpPillCard strong {
+  display: block;
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+.fwpPillCard span {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.fwpPulseFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.fwpPulseFooter p {
+  margin: 0;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fwpBlueLink,
+.fwpViewAllLink {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Recent Reviews Feed */
+.fwpReviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fwpReviewItem {
+  background: var(--bg-body);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.fwpReviewItemTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.fwpUserMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fwpUserAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.fwpUserMeta strong {
+  display: block;
+  font-size: 12px;
+}
+
+.fwpUserMeta small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.fwpBadge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.fwpBadge.orange { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+.fwpBadge.blue { background: #eef2ff; color: var(--blue); border: 1px solid #c7d2fe; }
+
+.fwpReviewQuote {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+.fwpReviewItemFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fwpRespondBtn,
+.fwpGhostBtn {
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.fwpRespondBtn {
+  background: var(--blue);
+  color: white;
+}
+
+.fwpGhostBtn {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+/* Quick Actions Section */
+.fwpQuickHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fwpQuickActionsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.fwpQuickActionCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+
+.fwpQuickActionCard:hover {
+  border-color: #cbd5e1;
+}
+
+.fwpQuickIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpQuickIcon.blue { background: #eef2ff; color: var(--blue); }
+.fwpQuickIcon.green { background: #f0fdf4; color: #16a34a; }
+
+.fwpQuickActionCard strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.fwpQuickActionCard p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpArrow {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Footer */
+.fwpEmployer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fwpFooterLinks {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.fwpFooterLinks a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .fwpEmployer-statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fwpEmployer-contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .fwpEmployer-menuToggle { display: grid; }
+  .fwpEmployer-searchBar { display: none; }
+  .desktop-only { display: none !important; }
+
+  .fwpEmployer-mobileDrawerHeader { display: flex; }
+  .fwpEmployer-mobileUserCard { display: flex; }
+
+  .fwpEmployer-sidebar {
+    top: 0;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 50;
+  }
+
+  .fwpEmployer-sidebar.open { transform: translateX(0); }
+  .fwpEmployer-sidebarBackdrop.open { display: block; }
+
+  .fwpEmployer-main {
+    margin-left: 0;
+    padding: 20px 16px;
+  }
+
+  .fwpEmployer-statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fwpQuickActionsGrid {
+    grid-template-columns: 1fr;
+  }
+}

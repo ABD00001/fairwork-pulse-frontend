@@ -1,0 +1,199 @@
+
+.fwpAuthScreen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 36px 18px;
+  background: linear-gradient(
+    145deg,
+    #f3f5ff 0%,
+    #f8fafc 48%,
+    #eef2ff 100%
+  );
+  font-family: system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a;
+}
+
+.fwpAuthCard {
+  width: 100%;
+  max-width: 490px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 20px 65px rgba(30, 41, 59, 0.09);
+}
+
+.fwpAuthBrand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 30px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.fwpAuthLogo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #4459db;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.fwpAuthEyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #4459db;
+  margin: 0 0 9px;
+}
+
+.fwpAuthTitle {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+
+.fwpAuthIntro {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 26px;
+}
+
+.fwpAuthForm {
+  display: grid;
+  gap: 17px;
+}
+
+.fwpAuthField {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.fwpAuthInput {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 13px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  color: #0f172a;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.fwpAuthInput:focus {
+  border-color: #4459db;
+  box-shadow: 0 0 0 3px rgba(68, 89, 219, 0.13);
+}
+
+.fwpAuthButton {
+  border: 0;
+  border-radius: 10px;
+  background: #4459db;
+  color: #ffffff;
+  padding: 13px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fwpAuthButton:hover:not(:disabled) {
+  background: #3448cc;
+}
+
+.fwpAuthButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.fwpAuthSecondary {
+  border: 1px solid #dbe2ef;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #4459db;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fwpAuthSecondary:hover {
+  background: #f8faff;
+}
+
+.fwpAuthNotice {
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.fwpAuthError {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.fwpAuthInfo {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.fwpAuthFooter {
+  margin-top: 22px;
+  padding-top: 19px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.fwpAuthFooter p {
+  margin: 0 0 12px;
+}
+
+.fwpAuthFooter a {
+  color: #4459db;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fwpAuthFooter a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 540px) {
+  .fwpAuthCard {
+    padding: 26px 21px;
+    border-radius: 16px;
+  }
+
+  .fwpAuthTitle {
+    font-size: 24px;
+  }
+
+  .fwpAuthScreen {
+    padding: 20px 12px;
+  }
+}

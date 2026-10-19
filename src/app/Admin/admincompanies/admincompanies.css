@@ -1,0 +1,763 @@
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-body: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg-body);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fwpAdminCompanies-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.fwpAdminCompanies-header {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.fwpAdminCompanies-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.fwpAdminCompanies-brandIcon {
+  width: 32px;
+  height: 32px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpAdminCompanies-brand strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.fwpAdminCompanies-brand small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpAdminCompanies-menuToggle {
+  display: none;
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fwpAdminCompanies-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fwpAdminCompanies-iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fwpNotificationDot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+}
+
+.fwpAdminCompanies-userProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fwpAdminCompanies-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.fwpAdminCompanies-userProfile strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.fwpAdminCompanies-userProfile small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Body & Sidebar */
+.fwpAdminCompanies-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.fwpAdminCompanies-sidebar {
+  width: 240px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+}
+
+.fwpAdminCompanies-sidebarTop {
+  display: flex;
+  flex-direction: column;
+}
+
+.fwpAdminCompanies-mobileDrawerHeader,
+.fwpAdminCompanies-mobileUserCard {
+  display: none;
+}
+
+.fwpAdminCompanies-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpAdminCompanies-navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.fwpAdminCompanies-navItem:hover {
+  background: #f8fafc;
+  color: var(--ink);
+}
+
+.fwpAdminCompanies-navItem.active {
+  background: #eef2ff;
+  color: var(--blue);
+}
+
+.fwpAdminCompanies-navItem.logout {
+  color: #ef4444;
+}
+
+.fwpAdminCompanies-sidebarBottom {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpAdminCompanies-sidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+}
+
+/* Main Area */
+.fwpAdminCompanies-main {
+  flex: 1;
+  margin-left: 240px;
+  padding: 32px;
+  max-width: 1360px;
+}
+
+.fwpAdminCompanies-titleRow {
+  margin-bottom: 24px;
+}
+
+.fwpAdminCompanies-titleRow h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.fwpAdminCompanies-titleRow p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Split Grid Layout */
+.fwpCompaniesSplitWrapper {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Left Column: Search & Company List */
+.fwpCompanySearchCol {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.fwpSearchCardHeader h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+}
+
+.fwpCompanySearchInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 38px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.fwpCompanySearchInput input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 12px;
+  outline: none;
+  color: var(--ink);
+}
+
+.fwpCompanyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.fwpCompanyItemCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fwpCompanyItemCard:hover {
+  border-color: #cbd5e1;
+}
+
+.fwpCompanyItemCard.selected {
+  background: #eef2ff;
+  border-color: var(--blue);
+}
+
+.fwpCompanyItemIcon {
+  width: 32px;
+  height: 32px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.fwpCompanyItemCard.selected .fwpCompanyItemIcon {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.fwpCompanyItemInfo {
+  flex: 1;
+}
+
+.fwpCompanyItemInfo strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fwpCompanyItemCard.selected .fwpCompanyItemInfo strong {
+  color: var(--blue);
+}
+
+.fwpCompanyItemInfo small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpArrow {
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Right Column: Details & Reviews */
+.fwpCompanyDetailsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fwpSelectedCompanyHeaderCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fwpSelectedCompanyMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fwpBigBuildingIcon {
+  width: 48px;
+  height: 48px;
+  background: #eef2ff;
+  color: var(--blue);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpSelectedCompanyMeta h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.fwpLocationIndustryInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.upperTag {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dotSeparator {
+  color: #cbd5e1;
+}
+
+.locationText {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fwpWriteReviewActionBtn {
+  height: 38px;
+  padding: 0 16px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.fwpWriteReviewActionBtn:hover {
+  background: var(--blue-hover);
+}
+
+/* Reviews Feed Header */
+.fwpReviewsFeedBar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fwpReviewsFeedBar h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 2px 0;
+}
+
+.fwpReviewsFeedBar small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fwpReviewsSortSelect {
+  height: 36px;
+  padding: 0 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Admin Reviews List */
+.fwpAdminReviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fwpAdminReviewCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.fwpReviewCardTopMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.fwpAuthorRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fwpUserAvatarCircle {
+  width: 36px;
+  height: 36px;
+  background: #f1f5f9;
+  color: var(--muted);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.fwpAuthorRow strong {
+  display: block;
+  font-size: 13px;
+}
+
+.fwpAuthorRow small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpStarRating {
+  color: #fbbf24;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.fwpStarRating span {
+  color: #e2e8f0;
+}
+
+.fwpStarRating span.active {
+  color: #fbbf24;
+}
+
+.fwpReviewText {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.fwpEmployerResponseBox {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.fwpRespHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.fwpRespHeader span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fwpRespHeader small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fwpEmployerResponseBox p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Pagination Footer */
+.fwpPaginationFooter {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fwpPageNav {
+  display: flex;
+  gap: 4px;
+}
+
+.fwpPageNavBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fwpPageNavBtn.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+/* Footer */
+.fwpAdminCompaniesFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fwpFooterLinks {
+  display: flex;
+  gap: 16px;
+}
+
+.fwpFooterLinks a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .fwpCompaniesSplitWrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .fwpAdminCompanies-menuToggle { display: grid; }
+  .desktop-only { display: none !important; }
+  .fwpBrandSubtitle { display: none; }
+
+  .fwpAdminCompanies-mobileDrawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fwpAdminCompanies-drawerCloseBtn {
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .fwpAdminCompanies-mobileUserCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+
+  .fwpAdminCompanies-sidebar {
+    top: 0;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 60;
+  }
+
+  .fwpAdminCompanies-sidebar.open { transform: translateX(0); }
+  .fwpAdminCompanies-sidebarBackdrop.open { display: block; }
+
+  .fwpAdminCompanies-main {
+    margin-left: 0;
+    padding: 20px 16px;
+  }
+
+  .fwpSelectedCompanyHeaderCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .fwpWriteReviewActionBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Admin company management actions and forms */
+.fwpCompanyToolbar { display:flex; gap:12px; margin: 14px 0 16px; }
+.fwpCompanyManagePanel, .fwpCompanyDisablePanel { background:#fff; border:1px solid #e0e6f0; border-radius:16px; padding:24px; margin:0 0 20px; box-shadow:0 4px 16px rgba(15,23,42,.035); }
+.fwpCompanyManageHeading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.fwpCompanyManageHeading h3, .fwpCompanyDisablePanel h3 { font-size:19px; color:#0f172a; font-weight:700; margin:0 0 6px; }
+.fwpCompanyManageHeading p, .fwpCompanyDisablePanel p { color:#64748b; font-size:14px; margin:0; line-height:1.6; }
+.fwpCompanyCloseBtn { border:0; background:#f1f5f9; color:#475569; border-radius:9px; width:32px; height:32px; font-size:23px; cursor:pointer; }
+.fwpCompanyFormGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.fwpCompanyFormGrid label { display:flex; flex-direction:column; gap:8px; font-size:13px; color:#334155; font-weight:600; }
+.fwpCompanyFormGrid label span { color:#dc2626; }
+.fwpCompanyFormGrid input, .fwpCompanyFormGrid textarea { box-sizing:border-box; width:100%; padding:12px 13px; border:1px solid #dbe2ec; border-radius:9px; background:#f8fafc; color:#0f172a; font:inherit; font-weight:400; outline:none; transition:border-color .15s,box-shadow .15s; }
+.fwpCompanyFormGrid input:focus, .fwpCompanyFormGrid textarea:focus { border-color:#4459db; box-shadow:0 0 0 3px rgba(68,89,219,.12); background:white; }
+.fwpCompanyFormGrid textarea { resize:vertical; }
+.fwpCompanyFormWide { grid-column:1/-1; }
+.fwpCompanyFormActions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.fwpCompanyFormActions button, .fwpCompanyHeaderActions button { border-radius:9px; padding:10px 16px; font-size:13px; font-weight:650; cursor:pointer; transition:background .15s; }
+.fwpCompanyPrimaryBtn { background:#4459db; border:1px solid #4459db; color:white; }
+.fwpCompanyPrimaryBtn:hover { background:#3448cc; }
+.fwpCompanySecondaryBtn, .fwpCompanyEditBtn { background:white; border:1px solid #dbe2ec; color:#334155; }
+.fwpCompanySecondaryBtn:hover, .fwpCompanyEditBtn:hover { background:#f1f5f9; }
+.fwpCompanyDisableBtn, .fwpCompanyDangerBtn { color:#b91c1c; background:#fff; border:1px solid #fecaca; }
+.fwpCompanyDisableBtn:hover, .fwpCompanyDangerBtn:hover { background:#fef2f2; }
+.fwpCompanyDangerBtn { color:white; background:#dc2626; border-color:#dc2626; }
+.fwpCompanyDangerBtn:hover { background:#b91c1c; }
+.fwpCompanyHeaderActions { display:flex; gap:9px; flex-wrap:wrap; margin-left:auto; }
+.fwpSelectedCompanyHeaderCard { gap:16px; flex-wrap:wrap; }
+.fwpCompanyDisablePanel { border-color:#fecaca; background:#fffafa; }
+.fwpCompanyFormActions button:disabled { opacity:.55; cursor:not-allowed; }
+@media (max-width:700px) { .fwpCompanyFormGrid { grid-template-columns:1fr; } .fwpCompanyManagePanel,.fwpCompanyDisablePanel { padding:16px; } .fwpCompanyHeaderActions { margin-left:0; width:100%; } }
+
+/* Company lifecycle: status filter, badges and reactivation */
+.fwpCompanyStatusFilter { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+.fwpCompanyStatusFilter label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.fwpCompanyStatusFilter select { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: white; padding: 9px 10px; font: inherit; color: var(--ink); }
+.fwpCompanyStatusBadge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+.fwpCompanyStatusBadge.active { color: #166534; background: #dcfce7; }
+.fwpCompanyStatusBadge.inactive { color: #9a3412; background: #ffedd5; }
+.fwpCompanyReactivateBtn { border: 0; border-radius: 8px; padding: 10px 16px; background: #15803d; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+.fwpCompanyReactivateBtn:hover:not(:disabled) { background: #166534; }
+.fwpCompanyReactivateBtn:disabled { opacity: .6; cursor: not-allowed; }
+.fwpCompanyInactiveNotice { padding: 12px 14px; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 8px; font-size: 13px; }

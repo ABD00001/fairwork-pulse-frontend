@@ -1,0 +1,52 @@
+/* Employee Insights: styling is kept separate from page.jsx */
+.fwpInsights-brandGroup{display:flex;align-items:center;gap:12px}
+.fwpInsightsHeaderBar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.fwpInsightsHeaderBar h1{font-size:29px;color:#0f172a;margin:0 0 6px}
+.fwpInsightsSubtitle{font-size:15px;color:#334155;margin:0 0 5px}
+.fwpInsightsDesc{font-size:13px;color:#64748b;margin:0}
+.fwpTimeSelectWrapper{display:flex;align-items:center;gap:9px;color:#64748b}
+.fwpTimeSelect{border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:10px 13px;font:inherit;color:#334155}
+.fwpDropdownCaret{display:none}
+.fwpInsightsRefresh{border:1px solid #cbd5e1;background:white;border-radius:9px;padding:10px 13px;cursor:pointer;color:#334155}
+.fwpInsightsRefresh:disabled{opacity:.6;cursor:wait}
+.fwpScoreGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.fwpScoreCard{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:20px;display:flex;gap:14px;box-shadow:0 3px 12px rgba(15,23,42,.035)}
+.fwpScoreIcon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;flex-shrink:0}
+.fwpScoreIcon.blue{color:#2563eb;background:#eff6ff}.fwpScoreIcon.red{color:#e11d48;background:#fff1f2}.fwpScoreIcon.green{color:#059669;background:#ecfdf5}.fwpScoreIcon.purple{color:#7c3aed;background:#f5f3ff}
+.fwpScoreContent{min-width:0}.fwpScoreLabel{display:block;color:#64748b;font-size:13px;margin-bottom:8px}.fwpScoreValue{white-space:nowrap;margin-bottom:8px}.fwpScoreValue strong{font-size:27px;color:#0f172a}.fwpScoreValue span{font-size:14px;color:#64748b}.fwpScoreMeta{font-size:12px;color:#64748b}
+.fwpChartCard,.fwpTableCard{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 3px 12px rgba(15,23,42,.035)}
+.fwpChartCard h2,.fwpTableHeaderTitle h2{font-size:19px;color:#0f172a;margin:0 0 18px}
+.fwpChartContainer{width:100%;overflow-x:auto}.fwpTrendSvg{width:100%;min-width:450px;display:block}.fwpChartGridLine{stroke:#e8edf4;stroke-dasharray:4 4}.fwpAxisText{fill:#64748b;font-size:12px}
+.fwpChartLine{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.fwpChartPoint{fill:currentColor}.fwpChartSeries.blue{color:#3b82f6}.fwpChartSeries.red{color:#ef4444}.fwpChartSeries.green{color:#22c55e}.fwpChartSeries.purple{color:#8b5cf6}
+.fwpXAxisLabels{display:flex;justify-content:space-between;gap:8px;color:#64748b;font-size:12px;padding:0 12px 0 30px}.fwpChartLegend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:18px}.fwpLegendItem{display:flex;align-items:center;gap:7px;color:#475569;font-size:12px}.fwpDot{width:10px;height:10px;display:inline-block;border-radius:50%}.fwpDot.blue{background:#3b82f6}.fwpDot.red{background:#ef4444}.fwpDot.green{background:#22c55e}.fwpDot.purple{background:#8b5cf6}
+.fwpTableHeaderTitle{display:flex;justify-content:space-between;align-items:center;gap:12px}.fwpInsightsCount{color:#64748b;font-size:12px}.fwpTableWrapper{overflow-x:auto}.fwpInsightsTable{width:100%;min-width:550px;border-collapse:collapse;text-align:left;font-size:14px}.fwpInsightsTable th{background:#f8fafc;color:#64748b;font-size:12px}.fwpInsightsTable th,.fwpInsightsTable td{padding:14px;border-bottom:1px solid #edf1f6}.fwpInsightsTable td{color:#334155}.fwpDateTd{white-space:nowrap}
+.fwpInsightsState{text-align:center;padding:32px 12px;color:#64748b}.fwpInsightsError{padding:15px 18px;border-radius:9px;background:#fff1f2;color:#9f1239;margin-bottom:20px}.fwpInsightsFooter{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:22px 0 40px}.fwpInsightsFooter p{font-size:13px;color:#64748b}.fwpInsightsNewCheckin{display:inline-block;padding:12px 16px;border-radius:9px;background:#2563eb;color:white;text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:1100px){.fwpScoreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.fwpScoreGrid{grid-template-columns:1fr}.fwpChartCard,.fwpTableCard{padding:16px}.fwpInsightsHeaderBar h1{font-size:24px}.fwpTimeSelectWrapper{width:100%}}
+
+
+/* Insights chart refinement — works with the existing JSX and class names. */
+.fwpChartCard { padding: 28px 30px; border-radius: 20px; }
+.fwpChartCard h2 { margin-bottom: 18px; font-size: 21px; }
+.fwpChartContainer { width: 100%; overflow-x: auto; overflow-y: hidden; }
+.fwpChartTopline { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 0 0 14px; color: #8390a5; font-size: 12px; line-height: 1.5; }
+.fwpChartTopline > span { display: block; white-space: nowrap; }
+.fwpChartCard svg.fwpTrendSvg { display: block; width: 100%; height: auto; min-width: 460px; overflow: visible; }
+.fwpChartCard svg.fwpTrendSvg .fwpChartGridLine { stroke: #e8edf4 !important; stroke-width: 1 !important; stroke-dasharray: 4 7; }
+.fwpChartCard svg.fwpTrendSvg .fwpAxisText { fill: #8c99ad !important; font-size: 12px; font-weight: 400; }
+.fwpChartCard svg.fwpTrendSvg .fwpChartDate { font-size: 12px; }
+/* CRITICAL: SVG polylines default to filled black polygons if fill is not cleared. */
+.fwpChartCard svg.fwpTrendSvg polyline.fwpChartLine { fill: none !important; stroke-width: 3 !important; stroke-linecap: round !important; stroke-linejoin: round !important; opacity: 1; }
+.fwpChartCard svg.fwpTrendSvg polyline.fwpChartLine[stroke="#4f6df5"] { stroke: #4f6df5 !important; }
+.fwpChartCard svg.fwpTrendSvg polyline.fwpChartLine[stroke="#f05b6e"] { stroke: #f05b6e !important; }
+.fwpChartCard svg.fwpTrendSvg polyline.fwpChartLine[stroke="#22a879"] { stroke: #22a879 !important; }
+.fwpChartCard svg.fwpTrendSvg polyline.fwpChartLine[stroke="#9664ee"] { stroke: #9664ee !important; }
+.fwpChartCard svg.fwpTrendSvg circle.fwpChartPoint { stroke: white !important; stroke-width: 2.5px !important; filter: drop-shadow(0 1px 2px rgba(15,23,42,.12)); }
+.fwpChartCard svg.fwpTrendSvg circle.fwpChartPoint[fill="#4f6df5"] { fill: #4f6df5 !important; }
+.fwpChartCard svg.fwpTrendSvg circle.fwpChartPoint[fill="#f05b6e"] { fill: #f05b6e !important; }
+.fwpChartCard svg.fwpTrendSvg circle.fwpChartPoint[fill="#22a879"] { fill: #22a879 !important; }
+.fwpChartCard svg.fwpTrendSvg circle.fwpChartPoint[fill="#9664ee"] { fill: #9664ee !important; }
+.fwpChartCard .fwpChartLegend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px 25px; margin-top: 0; padding: 17px 10px 5px; border-top: 1px solid #f0f3f8; }
+.fwpChartCard .fwpLegendItem { font-size: 13px; font-weight: 500; }
+.fwpChartCard .fwpDot { width: 11px; height: 11px; }
+.fwpChartNote { margin: 12px 0 0; text-align: center; color: #7b879b; font-size: 12px; }
+@media (max-width: 640px) { .fwpChartCard { padding: 20px 16px; } .fwpChartTopline { flex-wrap: wrap; gap: 3px 14px; } .fwpChartCard .fwpChartLegend { gap: 12px 18px; } .fwpChartCard .fwpLegendItem { font-size: 11px; } }

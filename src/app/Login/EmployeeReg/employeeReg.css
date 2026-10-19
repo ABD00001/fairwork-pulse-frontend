@@ -1,0 +1,418 @@
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-body: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg-body);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fwpRegEmpShell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.fwpRegEmpContainer {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* Left Hero Column */
+.fwpRegEmpHeroCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.fwpRegEmpBrandHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.fwpRegEmpBrandIcon {
+  width: 32px;
+  height: 32px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpRegEmpBrandTitle {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.1;
+}
+
+.fwpRegEmpBrandSubtitle {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.fwpRegEmpHeroText {
+  margin-bottom: 32px;
+}
+
+.fwpRegEmpHeroText h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.fwpRegEmpHeroText p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Feature List Rows */
+.fwpRegEmpFeatureList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.fwpFeatureRowItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.fwpFeatureIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.fwpFeatureIconBox.blue { color: var(--blue); background: #eef2ff; border-color: #c7d2fe; }
+.fwpFeatureIconBox.teal { color: #0d9488; background: #f0fdfa; border-color: #ccfbf1; }
+.fwpFeatureIconBox.green { color: #16a34a; background: #f0fdf4; border-color: #bbf7d0; }
+
+.fwpFeatureRowItem strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.fwpFeatureRowItem p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Laptop Mockup */
+.fwpRegEmpMockupWrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+}
+
+.fwpRegEmpLaptopImg {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right Registration Card */
+.fwpRegEmpCardCol {
+  display: flex;
+  justify-content: center;
+}
+
+.fwpRegEmpCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+}
+
+.fwpRegCardBrandHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fwpRegCardBrandIcon {
+  width: 28px;
+  height: 28px;
+  background: var(--blue);
+  color: white;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.fwpRegCardBrandHeader h2 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.fwpRegCardBrandHeader small {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.fwpRegCardWelcomeText {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.fwpRegCardWelcomeText h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  color: var(--ink);
+}
+
+.fwpRegCardWelcomeText p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Form Controls */
+.fwpRegEmpForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fwpRegInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fwpRegInputGroup label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fwpRegInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fwpRegInputIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.fwpRegInputWrapper input {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.fwpRegInputWrapper input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(68, 89, 219, 0.15);
+}
+
+.fwpInputInfoIcon {
+  position: absolute;
+  right: 12px;
+  color: var(--muted);
+  cursor: help;
+  display: grid;
+  place-items: center;
+}
+
+.fwpTogglePwdBtn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.fwpInputHelpText {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.fwpRegSubmitBtn {
+  height: 42px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+
+.fwpRegSubmitBtn:hover {
+  background: var(--blue-hover);
+}
+
+/* Divider */
+.fwpRegDividerRow {
+  position: relative;
+  text-align: center;
+  margin: 18px 0;
+}
+
+.fwpRegDividerRow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.fwpRegDividerRow span {
+  position: relative;
+  background: white;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Sign In Footer Card */
+.fwpRegSignInCard {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fwpSignInIconSquare {
+  width: 32px;
+  height: 32px;
+  background: #e0e7ff;
+  color: var(--blue);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpSignInText {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fwpSignInActionBtn {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  background: white;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fwpSignInActionBtn:hover {
+  border-color: var(--blue);
+}
+
+/* Responsive Rules */
+@media (max-width: 960px) {
+  .fwpRegEmpContainer {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .fwpRegEmpHeroCol {
+    text-align: center;
+    align-items: center;
+  }
+
+  .fwpFeatureRowItem {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fwpRegEmpLaptopImg {
+    height: 180px;
+  }
+}

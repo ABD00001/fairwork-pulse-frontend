@@ -1,0 +1,529 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #4459db;
+  --blue-hover: #3448cc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-subtle: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fwpEmployee-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.fwpEmployee-header {
+  height: 72px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.fwpEmployee-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fwpEmployee-brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.fwpEmployee-brandAccent {
+  color: var(--blue);
+}
+
+.fwpEmployee-brandIcon {
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+
+.fwpBrandSubtitle {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.fwpEmployee-headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fwpEmployee-menuToggle {
+  display: none;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fwpEmployee-notificationButton {
+  position: relative;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.fwpBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.fwpEmployee-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 4px 14px 4px 6px;
+  cursor: pointer;
+}
+
+.fwpAvatarCircle {
+  width: 32px;
+  height: 32px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.fwpEmployee-account strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.fwpEmployee-account small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Sidebar */
+.fwpEmployee-body {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.fwpEmployee-sidebar {
+  width: 250px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 50;
+}
+
+.fwpEmployee-mobileUserCard {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.fwpEmployee-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fwpEmployee-navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.fwpEmployee-navItem:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.fwpEmployee-active {
+  background: #eef2ff !important;
+  color: var(--blue) !important;
+}
+
+.fwpEmployee-logout {
+  color: #ef4444;
+}
+
+.fwpEmployee-sidebarBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+}
+
+/* Main Area */
+.fwpEmployee-main {
+  flex: 1;
+  padding: 36px 40px;
+  max-width: 1220px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.fwpWellbeingHeader {
+  margin-bottom: 28px;
+}
+
+.fwpWellbeingHeader h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.fwpSubtitleQuestion {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 0 0 4px 0;
+}
+
+.fwpSubtitleDescription {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.fwpWellbeingContainer {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Form Area */
+.fwpWellbeingForm {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.fwpQuestionBlock {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.fwpQuestionHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.fwpQuestionIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fwpQuestionIcon.blue { background: #eef2ff; color: var(--blue); }
+.fwpQuestionIcon.orange { background: #fff7ed; color: #ea580c; }
+.fwpQuestionIcon.green { background: #f0fdf4; color: #16a34a; }
+.fwpQuestionIcon.purple { background: #f3e8ff; color: #9333ea; }
+
+.fwpQuestionHeader h3 {
+  margin: 0 0 2px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fwpQuestionHeader p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Rating Button Scale */
+.fwpScaleGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.fwpScaleBtn {
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fwpScaleBtn:hover {
+  border-color: var(--blue);
+  background: #f8fafc;
+}
+
+.fwpScaleBtn.selected {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  box-shadow: 0 4px 12px rgba(68, 89, 219, 0.2);
+}
+
+.fwpScaleLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+  padding: 0 4px;
+}
+
+/* Privacy Notice inside Form */
+.fwpPrivateNoticeCard {
+  background: #f0f3ff;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.fwpShieldBadge {
+  color: var(--blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fwpPrivateNoticeCard strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.fwpPrivateNoticeCard p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.fwpFormFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fwpSubmitBtn {
+  height: 42px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 10px;
+  background: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fwpSubmitBtn:hover {
+  background: var(--blue-hover);
+}
+
+/* Right Sidebar Boxes */
+.fwpInfoSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fwpInfoBox {
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fwpInfoBoxTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fwpInfoBoxTitle strong {
+  font-size: 13px;
+}
+
+.fwpInfoBox.blue { background: #eef2ff; border: 1px solid #e0e7ff; color: #3730a3; }
+.fwpInfoBox.green { background: #f0fdf4; border: 1px solid #dcfce7; color: #166534; }
+.fwpInfoBox.purple { background: #faf5ff; border: 1px solid #f3e8ff; color: #6b21a8; }
+.fwpInfoBox.gray { background: #f8fafc; border: 1px solid var(--border); color: #334155; }
+
+.fwpScaleGuide ul {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 0;
+}
+
+.fwpScaleGuide li {
+  margin-bottom: 2px;
+}
+
+.fwpSuccessCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.fwpSuccessIcon {
+  width: 64px;
+  height: 64px;
+  background: #e6f4ea;
+  color: #1e8e3e;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+}
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+  .fwpEmployee-menuToggle {
+    display: grid;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .fwpBrandSubtitle {
+    display: none;
+  }
+
+  .fwpEmployee-mobileUserCard {
+    display: flex;
+  }
+
+  .fwpEmployee-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    background: white;
+    transform: translateX(-100%);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    padding-top: 20px;
+  }
+
+  .fwpEmployee-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .fwpEmployee-sidebarBackdrop.open {
+    display: block;
+  }
+
+  .fwpEmployee-main {
+    padding: 24px 16px;
+  }
+
+  .fwpWellbeingContainer {
+    grid-template-columns: 1fr;
+  }
+}
