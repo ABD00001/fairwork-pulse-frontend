@@ -770,9 +770,18 @@ body {
 
 
 
-/* Fix dashboard heading hidden behind navbar */
-.fwpAdminDashboard-main {
-  padding-top: 96px !important;
+/* Layout: reserve space for the fixed AdminNavbar (64px). */
+.fwpAdmin-shell {
+  padding-top: 64px;
 }
 
+/* The shared navbar owns the sidebar; the dashboard main sits alongside it. */
+.fwpAdmin-main {
+  min-width: 0;
+}
 
+@media (max-width: 900px) {
+  .fwpAdmin-main {
+    margin-left: 0;
+  }
+}
