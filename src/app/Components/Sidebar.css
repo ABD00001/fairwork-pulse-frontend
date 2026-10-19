@@ -1,1 +1,64 @@
+/* Shared employee sidebar: desktop fixed; mobile slide-out drawer. */
+@media (min-width: 901px) {
+  .fwpEmployee-sidebar.fwpEmployee-fixedSidebar {
+    position: fixed !important;
+    top: 72px !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 250px !important;
+    height: calc(100dvh - 72px) !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+    background: #fff;
+    z-index: 35;
+  }
+  .fwpEmployee-body > .fwpEmployee-main {
+    margin-left: 250px !important;
+    margin-right: 0 !important;
+    width: calc(100% - 250px) !important;
+    max-width: none;
+    min-width: 0;
+  }
+}
+.fwpEmployee-sidebar.fwpEmployee-fixedSidebar .fwpEmployee-sidebarTop {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.fwpEmployee-sidebar.fwpEmployee-fixedSidebar .fwpEmployee-sidebarBottom {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 12px;
+  background: #fff;
+}
+.fwpEmployee-sidebar.fwpEmployee-fixedSidebar .fwpEmployee-logout {
+  width: 100%;
+  flex-shrink: 0;
+}
+.fwpEmployee-logoutError {
+  margin: 0 0 8px;
+  color: #b91c1c;
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .fwpEmployee-sidebar.fwpEmployee-fixedSidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+  }
+  .fwpEmployee-body > .fwpEmployee-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
 
