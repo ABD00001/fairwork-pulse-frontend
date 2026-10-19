@@ -872,3 +872,20 @@ body {
   .fwpCompanyHeaderActions button { white-space: normal; }
   .fwpReviewsFeedBar { flex-wrap: wrap; }
 }
+
+/* Global admin layout fix */
+
+body:has(.fwpAdminNavbar-header) {
+  padding-top: 64px;
+}
+
+body:has(.fwpAdminNavbar-header) .fwpAdminNavbar-sidebar {
+  top: 64px;
+}
+
+@media (max-width: 900px) {
+  body:has(.fwpAdminNavbar-header) .fwpAdminNavbar-sidebar {
+    top: 0;
+  }
+}
+
