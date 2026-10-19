@@ -648,3 +648,45 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Employee sidebar: keep Logout visible */
+
+@media (min-width: 901px) {
+  .fwpEmployee-sidebar {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+.fwpEmployee-sidebarTop {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.fwpEmployee-sidebarBottom {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 16px;
+  background: #fff;
+}
+
+.fwpEmployee-sidebarBottom .fwpEmployee-logout {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .fwpEmployee-sidebar {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    justify-content: flex-start;
+  }
+}
