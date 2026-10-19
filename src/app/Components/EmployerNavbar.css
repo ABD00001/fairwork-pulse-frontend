@@ -220,3 +220,18 @@
   .fwpNavbar-sidebar.open { transform: translateX(0); }
   .fwpNavbar-sidebarBackdrop.open { display: block; }
 }
+
+
+/* Fix hidden headings across employer pages */
+
+@media (min-width: 901px) {
+  body:has(.fwpNavbar-header) main {
+    padding-top: 100px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body:has(.fwpNavbar-header) main {
+    padding-top: 90px !important;
+  }
+}
