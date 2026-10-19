@@ -88,13 +88,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, Icon }) {
         </div>
 
         <div className="fwpEmployee-sidebarBottom">
-          <button
-            className="fwpEmployee-navItem"
-            type="button"
-          >
-            <Icon name="settings" />
-            Settings
-          </button>
+        
 
           {logoutError && (
             <p role="alert">{logoutError}</p>
