@@ -327,13 +327,7 @@ export default function MyReviews() {
         </div>
 
         <div className="fwpEmployee-headerActions desktop-only">
-          <button
-            type="button"
-            className="fwpEmployee-notificationButton"
-            aria-label="Open notifications"
-          >
-            <Icon name="bell" size={18} />
-          </button>
+         
 
           <div className="fwpEmployee-account">
             <div className="fwpAvatarCircle">E</div>
