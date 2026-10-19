@@ -823,3 +823,58 @@ body {
   .fwpReviewsFeedBar { gap: 12px; flex-wrap: wrap; }
   .fwpPaginationFooter { gap: 12px; flex-wrap: wrap; }
 }
+/* Layout correction — shared AdminNavbar is fixed above this page. */
+.fwpAdminCompanies-shell {
+  --fwp-admin-sidebar-width: 270px;
+  --fwp-admin-topbar-height: 80px;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: normal;
+}
+.fwpAdminCompanies-main {
+  min-width: 0;
+  width: calc(100% - var(--fwp-admin-sidebar-width));
+  max-width: none;
+  margin-left: var(--fwp-admin-sidebar-width);
+  padding: calc(var(--fwp-admin-topbar-height) + 28px) 32px 36px;
+}
+.fwpAdminCompanies-titleRow { margin-bottom: 22px; }
+.fwpAdminCompanies-titleRow h1 { font-size: clamp(27px, 2vw, 32px); line-height: 1.25; }
+.fwpCompaniesSplitWrapper {
+  grid-template-columns: minmax(360px, 390px) minmax(0, 1fr);
+  gap: 22px;
+}
+.fwpCompanySearchCol, .fwpCompanyDetailsCol { min-width: 0; }
+.fwpCompanyItemInfo { min-width: 0; }
+.fwpCompanyItemInfo strong { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.fwpCompanyItemInfo small { font-size: 13px; }
+.fwpCompanyItemCard { padding: 13px 12px; gap: 10px; }
+.fwpCompanyItemIcon { width: 34px; height: 34px; }
+.fwpCompanyStatusBadge { font-size: 11px; padding: 3px 8px; vertical-align: middle; }
+.fwpSelectedCompanyHeaderCard { padding: 22px; }
+.fwpSelectedCompanyMeta { min-width: 0; flex: 1 1 260px; }
+.fwpSelectedCompanyMeta > div:last-child { min-width: 0; }
+.fwpSelectedCompanyMeta h2 { font-size: 22px; overflow-wrap: anywhere; }
+.fwpCompanyHeaderActions { justify-content: flex-end; }
+.fwpCompanyHeaderActions button { white-space: nowrap; }
+.fwpReviewsFeedBar { gap: 16px; }
+.fwpReviewsFeedBar > div { min-width: 0; }
+.fwpReviewsSortSelect { flex-shrink: 0; }
+.fwpPaginationFooter { gap: 12px; flex-wrap: wrap; }
+@media (max-width: 1200px) {
+  .fwpCompaniesSplitWrapper { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .fwpAdminCompanies-main {
+    width: 100%;
+    margin-left: 0;
+    padding: calc(var(--fwp-admin-topbar-height) + 20px) 20px 32px;
+  }
+}
+@media (max-width: 600px) {
+  .fwpAdminCompanies-main { padding: calc(var(--fwp-admin-topbar-height) + 16px) 16px 28px; }
+  .fwpSelectedCompanyHeaderCard, .fwpReviewsFeedBar { padding: 18px; }
+  .fwpSelectedCompanyMeta h2 { font-size: 20px; }
+  .fwpCompanyHeaderActions { width: 100%; justify-content: flex-start; }
+  .fwpCompanyHeaderActions button { white-space: normal; }
+  .fwpReviewsSortSelect { max-width: 100%; }
+}
