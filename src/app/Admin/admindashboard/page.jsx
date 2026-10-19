@@ -325,11 +325,7 @@ export default function AdminDashboardPage() {
           {/* Footer */}
           <footer className="fwpAdminFooter">
             <span>FairWork Pulse — A fairer workplace for everyone</span>
-            <div className="fwpFooterLinks">
-              <a href="#privacy">Privacy</a>
-              <a href="#terms">Terms</a>
-              <a href="#help">Help</a>
-            </div>
+          
           </footer>
         </main>
       </div>
