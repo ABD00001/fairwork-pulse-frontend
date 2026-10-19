@@ -761,3 +761,65 @@ body {
 .fwpCompanyReactivateBtn:hover:not(:disabled) { background: #166534; }
 .fwpCompanyReactivateBtn:disabled { opacity: .6; cursor: not-allowed; }
 .fwpCompanyInactiveNotice { padding: 12px 14px; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 8px; font-size: 13px; }
+
+/* ============================================================================
+   FAIRWORK PULSE — ADMIN COMPANIES TYPOGRAPHY REFRESH
+   Larger, consistent typography without changing page structure or behaviour.
+   ============================================================================ */
+.fwpAdminCompanies-shell {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: -0.008em;
+}
+.fwpAdminCompanies-shell button,
+.fwpAdminCompanies-shell input,
+.fwpAdminCompanies-shell select,
+.fwpAdminCompanies-shell textarea {
+  font-family: inherit;
+  font-size: 15px;
+}
+.fwpAdminCompanies-brand strong { font-size: 18px; font-weight: 750; letter-spacing: -0.025em; }
+.fwpAdminCompanies-brand small { font-size: 13px; }
+.fwpAdminCompanies-userProfile strong { font-size: 15px; }
+.fwpAdminCompanies-userProfile small { font-size: 13px; }
+.fwpAdminCompanies-navItem { font-size: 15px; font-weight: 600; line-height: 1.5; padding: 12px 14px; }
+.fwpAdminCompanies-titleRow h1 { font-size: clamp(27px, 2.3vw, 34px); font-weight: 750; line-height: 1.2; letter-spacing: -0.035em; }
+.fwpAdminCompanies-titleRow p { font-size: 16px; line-height: 1.6; }
+.fwpSearchCardHeader h3, .fwpReviewsFeedBar h3 { font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+.fwpCompanySearchInput { min-height: 44px; }
+.fwpCompanySearchInput input { font-size: 15px; }
+.fwpCompanyItemInfo strong { font-size: 16px; line-height: 1.4; }
+.fwpCompanyItemInfo small { font-size: 13px; line-height: 1.5; }
+.fwpSelectedCompanyMeta h2 { font-size: 23px; font-weight: 750; line-height: 1.3; letter-spacing: -0.025em; }
+.fwpLocationIndustryInfo { font-size: 14px; line-height: 1.5; flex-wrap: wrap; }
+.fwpWriteReviewActionBtn { min-height: 42px; height: auto; font-size: 14px; }
+.fwpReviewsFeedBar small { font-size: 14px; }
+.fwpReviewsSortSelect { min-height: 42px; height: auto; font-size: 14px; }
+.fwpAuthorRow strong { font-size: 15px; }
+.fwpAuthorRow small { font-size: 13px; }
+.fwpStarRating { font-size: 17px; }
+.fwpReviewText { font-size: 16px; line-height: 1.75; }
+.fwpRespHeader span { font-size: 14px; }
+.fwpRespHeader small { font-size: 13px; }
+.fwpEmployerResponseBox p { font-size: 15px; line-height: 1.65; }
+.fwpPaginationFooter, .fwpAdminCompaniesFooter { font-size: 14px; }
+.fwpPageNavBtn { min-width: 36px; width: auto; min-height: 36px; height: auto; font-size: 14px; }
+.fwpCompanyManageHeading h3, .fwpCompanyDisablePanel h3 { font-size: 21px; font-weight: 750; line-height: 1.3; }
+.fwpCompanyManageHeading p, .fwpCompanyDisablePanel p { font-size: 15px; line-height: 1.65; }
+.fwpCompanyFormGrid label { font-size: 15px; line-height: 1.5; }
+.fwpCompanyFormGrid input, .fwpCompanyFormGrid textarea { font-size: 15px; line-height: 1.5; }
+.fwpCompanyFormActions button, .fwpCompanyHeaderActions button { font-size: 14px; min-height: 42px; }
+.fwpCompanyStatusFilter label { font-size: 14px; }
+.fwpCompanyStatusFilter select { font-size: 14px; }
+.fwpCompanyStatusBadge { font-size: 12px; padding: 4px 9px; }
+.fwpCompanyReactivateBtn { font-size: 14px; min-height: 42px; }
+.fwpCompanyInactiveNotice { font-size: 14px; line-height: 1.6; }
+@media (max-width: 600px) {
+  .fwpAdminCompanies-titleRow h1 { font-size: 27px; }
+  .fwpSelectedCompanyMeta h2 { font-size: 21px; }
+  .fwpAdminCompanies-main { padding: 20px 16px; }
+  .fwpReviewsFeedBar { gap: 12px; flex-wrap: wrap; }
+  .fwpPaginationFooter { gap: 12px; flex-wrap: wrap; }
+}
