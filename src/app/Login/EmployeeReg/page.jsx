@@ -334,9 +334,10 @@ export default function RegisterEmployeePage() {
               <div className="fwpSignInText">
                 <strong>Already have an account?</strong>
               </div>
-              <Link href="/Login" className="fwpSignInActionBtn">
-                Sign in →
-              </Link>
+            <Link  href="/Login/"
+  className="fwpSignInActionBtn">
+  Sign in →
+</Link>
             </div>
           </div>
         </div>
