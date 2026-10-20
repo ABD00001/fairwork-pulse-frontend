@@ -2,7 +2,7 @@
 "use client";
 
 // Direct Cognito authentication using amazon-cognito-identity-js.
-// No AWS Amplify Auth dependency.
+
 import {
   CognitoUserPool,
   CognitoUser,
