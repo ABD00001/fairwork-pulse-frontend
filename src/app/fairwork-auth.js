@@ -294,29 +294,22 @@ export async function getCurrentUser() {
   };
 }
 
-export async function fetchUserAttributes() {
-  const user = userPool().getCurrentUser();
+// =============================================
+// FETCH AUTHENTICATED USER ATTRIBUTES
+// =============================================
 
-  if (!user) {
-    throw unauthenticated();
+export async function fetchUserAttributes() {
+  const session = await fetchAuthSession();
+
+  const email = session.tokens?.idToken?.payload?.email;
+
+  if (!email || typeof email !== "string") {
+    throw new Error(
+      "Email address not found in the authenticated session."
+    );
   }
 
-  await fetchAuthSession();
-
-  return new Promise((resolve, reject) => {
-    user.getUserAttributes((error, attributes) => {
-      if (error) return reject(error);
-
-      resolve(
-        Object.fromEntries(
-          (attributes || []).map((attribute) => [
-            attribute.getName(),
-            attribute.getValue(),
-          ])
-        )
-      );
-    });
-  });
+  return { email };
 }
 
 export async function getRole() {
