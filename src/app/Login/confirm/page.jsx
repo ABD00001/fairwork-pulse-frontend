@@ -146,7 +146,7 @@ function Confirmation() {
           </button>
 
           <p>
-            <a href="/Login">Back to login</a>
+            <a href="/Login/">Back to login</a>
           </p>
         </div>
       </section>
