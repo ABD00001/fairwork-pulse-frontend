@@ -333,7 +333,7 @@ export function roleDestination(role) {
       ADMIN: "/Admin/admindashboard",
       EMPLOYER: "/Employer/employerdashboard",
       EMPLOYEE: "/employeeoverview",
-    }[role] || "/Login/"
+    }[role] || "/Login"
   );
 }
 
