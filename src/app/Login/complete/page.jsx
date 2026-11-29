@@ -250,7 +250,7 @@ function Completion() {
       setSignedIn(false);
       setPassword("");
 
-      router.replace("/Login");
+      router.replace("/Login/");
     } catch (err) {
       console.error("Switch account failed:", err);
 
@@ -417,7 +417,7 @@ function Completion() {
         )}
 
         <div className="fwpAuthFooter">
-          <a href="/Login">
+          <a href="/Login/">
             Return to login
           </a>
         </div>
