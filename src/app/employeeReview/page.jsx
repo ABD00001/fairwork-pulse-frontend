@@ -15,11 +15,11 @@ import { getRole, fetchAuthSession } from "../fairwork-auth";
 
 import "./employeeReview.css";
 
-const API_BASE =
 
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ||
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || ""
+).replace(/\/+$/, "");
 
-  "https://jx2nbjvuck.execute-api.us-east-1.amazonaws.com/poc";
 
 function Icon({ name, size = 20, ...props }) {
 
