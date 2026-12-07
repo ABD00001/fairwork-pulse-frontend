@@ -6,7 +6,9 @@ import { fetchAuthSession } from "../fairwork-auth";
 import Sidebar from "../Components/Sidebar";
 import "./insights.css";
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://jx2nbjvuck.execute-api.us-east-1.amazonaws.com/poc").replace(/\/+$/, "");
+
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/+$/, "");
+
 const METRICS = [
   { key: "workload", label: "Workload", icon: "briefcase", color: "blue" },
   { key: "stress", label: "Stress", icon: "zap", color: "red" },
