@@ -7,10 +7,11 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchAuthSession } from "../fairwork-auth";
 import "./myreviews.css";
 
+
 const API_BASE = (
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://jx2nbjvuck.execute-api.us-east-1.amazonaws.com/poc"
+  process.env.NEXT_PUBLIC_API_BASE_URL || ""
 ).replace(/\/+$/, "");
+
 
 function Icon({ name, size = 20, ...props }) {
   const paths = {
