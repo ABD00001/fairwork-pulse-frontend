@@ -8,10 +8,11 @@ import EmployerNavbar from "../../Components/EmployerNavbar";
 import { fetchAuthSession, getRole } from "../../fairwork-auth";
 import "./employeranalytics.css";
 
+
 const API = (
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://jx2nbjvuck.execute-api.us-east-1.amazonaws.com/poc"
+  process.env.NEXT_PUBLIC_API_BASE_URL || ""
 ).replace(/\/+$/, "");
+
 
 const FIELDS = [
   { key: "workload", title: "Workload", color: "#4459db" },
