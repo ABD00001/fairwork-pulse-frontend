@@ -130,7 +130,11 @@ function Icon({ name, size = 20, ...props }) {
 
 }
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://jx2nbjvuck.execute-api.us-east-1.amazonaws.com/poc").replace(/\/+$/, "");
+
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || ""
+).replace(/\/+$/, "");
+
 
 function displayDate(value) {
   if (!value) return "—";
