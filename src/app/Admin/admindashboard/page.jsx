@@ -92,8 +92,13 @@ export default function AdminDashboardPage() {
     timeAgo: r.submittedAt ? new Date(r.submittedAt).toLocaleDateString("en-GB") : "—",
   });
 
-  async function loadDashboard() {
-    const [overview, pending, approved, rejected] = await Promise.all([
+
+async function loadDashboard() {
+  // Ensure the authenticated admin has an application profile.
+  await adminRequest("/profile");
+
+  const [overview, pending, approved, rejected] = await Promise.all([
+
       adminRequest("/admin/dashboard/overview"),
       adminRequest("/admin/reviews/flagged?status=PENDING"),
       adminRequest("/admin/reviews/flagged?status=APPROVED"),
